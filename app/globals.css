@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Warm, inviting color palette inspired by gkoberger.com */
+  --background: oklch(0.97 0.01 85); /* Warm cream/beige */
+  --foreground: oklch(0.25 0.02 30); /* Warm dark brown */
+  --card: oklch(0.99 0.005 85);
+  --card-foreground: oklch(0.25 0.02 30);
+  --popover: oklch(0.99 0.005 85);
+  --popover-foreground: oklch(0.25 0.02 30);
+
+  /* Warm accent colors - coral/terracotta and sage green */
+  --primary: oklch(0.62 0.15 35); /* Warm coral/terracotta */
+  --primary-foreground: oklch(0.99 0.005 85);
+
+  --secondary: oklch(0.55 0.08 150); /* Sage green */
+  --secondary-foreground: oklch(0.99 0.005 85);
+  --muted: oklch(0.92 0.01 85);
+  --muted-foreground: oklch(0.5 0.02 30);
+  --accent: oklch(0.85 0.05 65); /* Warm yellow accent */
+  --accent-foreground: oklch(0.25 0.02 30);
+
+  /* System Colors */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.88 0.01 85);
+  --input: oklch(0.88 0.01 85);
+  --ring: oklch(0.62 0.15 35);
+
+  /* Chart Colors - Warm Palette */
+  --chart-1: oklch(0.62 0.15 35);
+  --chart-2: oklch(0.55 0.08 150);
+  --chart-3: oklch(0.65 0.12 65);
+  --chart-4: oklch(0.58 0.14 210);
+  --chart-5: oklch(0.6 0.16 320);
+
+  --radius: 1rem;
+
+  /* Sidebar */
+  --sidebar: oklch(0.95 0.01 85);
+  --sidebar-foreground: oklch(0.25 0.02 30);
+  --sidebar-primary: oklch(0.62 0.15 35);
+  --sidebar-primary-foreground: oklch(0.99 0.005 85);
+  --sidebar-accent: oklch(0.92 0.01 85);
+  --sidebar-accent-foreground: oklch(0.25 0.02 30);
+  --sidebar-border: oklch(0.88 0.01 85);
+  --sidebar-ring: oklch(0.62 0.15 35);
+}
+
+.dark {
+  --background: oklch(0.15 0.025 250);
+  --foreground: oklch(0.95 0.01 250);
+  --card: oklch(0.18 0.02 250);
+  --card-foreground: oklch(0.95 0.01 250);
+  --popover: oklch(0.18 0.02 250);
+  --popover-foreground: oklch(0.95 0.01 250);
+  --primary: oklch(0.75 0.15 195);
+  --primary-foreground: oklch(0.15 0.025 250);
+  --secondary: oklch(0.25 0.03 250);
+  --secondary-foreground: oklch(0.95 0.01 250);
+  --muted: oklch(0.22 0.025 250);
+  --muted-foreground: oklch(0.6 0.015 250);
+  --accent: oklch(0.25 0.03 250);
+  --accent-foreground: oklch(0.95 0.01 250);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.3 0.03 250);
+  --input: oklch(0.3 0.03 250);
+  --ring: oklch(0.75 0.15 195);
+  --chart-1: oklch(0.75 0.15 195);
+  --chart-2: oklch(0.65 0.18 285);
+  --chart-3: oklch(0.7 0.16 165);
+  --chart-4: oklch(0.68 0.14 315);
+  --chart-5: oklch(0.72 0.13 135);
+  --sidebar: oklch(0.16 0.025 250);
+  --sidebar-foreground: oklch(0.95 0.01 250);
+  --sidebar-primary: oklch(0.75 0.15 195);
+  --sidebar-primary-foreground: oklch(0.15 0.025 250);
+  --sidebar-accent: oklch(0.22 0.025 250);
+  --sidebar-accent-foreground: oklch(0.95 0.01 250);
+  --sidebar-border: oklch(0.3 0.03 250);
+  --sidebar-ring: oklch(0.75 0.15 195);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Adding new creative animations */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.6);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Adding playful, organic animations */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes bounce-subtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-wiggle {
+  animation: wiggle 1s ease-in-out infinite;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 5s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.8s ease-out;
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar - warm theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.95 0.01 85);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.62 0.15 35);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.55 0.15 35);
+}
+
+/* Glass morphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Growth Phase Colors - The Ascent */
+.phase-blue {
+  @apply bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 border-blue-500/20;
+}
+
+.phase-purple {
+  @apply bg-gradient-to-br from-purple-900 via-purple-800 to-purple-700 border-purple-500/20;
+}
+
+.phase-amber {
+  @apply bg-gradient-to-br from-amber-900 via-amber-800 to-amber-700 border-amber-500/20;
+}
+
+.phase-teal {
+  @apply bg-gradient-to-br from-teal-900 via-teal-800 to-teal-700 border-teal-500/20;
+}
+
+.phase-indigo {
+  @apply bg-gradient-to-br from-indigo-900 via-indigo-800 to-indigo-700 border-indigo-500/20;
+}
+
+.phase-emerald {
+  @apply bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-700 border-emerald-500/20;
+}
+
+/* Phase Text Colors */
+.phase-blue-text {
+  @apply text-blue-300;
+}
+
+.phase-purple-text {
+  @apply text-purple-300;
+}
+
+.phase-amber-text {
+  @apply text-amber-300;
+}
+
+.phase-teal-text {
+  @apply text-teal-300;
+}
+
+.phase-indigo-text {
+  @apply text-indigo-300;
+}
+
+.phase-emerald-text {
+  @apply text-emerald-300;
+}
